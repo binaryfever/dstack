@@ -1,0 +1,10 @@
+rules  product-rules.md, 9 rules
+table  src/notifications/NotificationList.states.md, 2 surfaces
+
+errors 0
+
+notes 2
+  unlisted NotificationRow. product-rules.md does not list it. First seen in src/notifications/NotificationList.states.md.
+  corrected C-empty-state. src/notifications/NotificationList.states.md Empty copy names what will appear here, never "No data".
+
+proposals 0

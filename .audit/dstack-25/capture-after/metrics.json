@@ -1,0 +1,568 @@
+{
+	"url": "http://127.0.0.1:8765/",
+	"states": "/Users/fredmchale/Development/dstack-chain/.audit/dstack-25/fixture/src/notifications/NotificationList.states.md",
+	"tapTargetMin": 44,
+	"mobileWidth": 390,
+	"shots": [
+		{
+			"state": "empty",
+			"viewport": "desktop",
+			"width": 1280,
+			"height": 800,
+			"screenshot": "empty-desktop.png",
+			"ok": true,
+			"overflow": {
+				"viewportWidth": 1280,
+				"scrollWidth": 1280,
+				"clientWidth": 1280,
+				"overflows": false,
+				"elements": []
+			},
+			"tapTargets": {
+				"minWidth": 44,
+				"minHeight": 44,
+				"elements": [],
+				"failures": []
+			},
+			"fonts": {
+				"families": [
+					"\"Liberation Sans\", \"Segoe UI\", sans-serif"
+				],
+				"elements": [
+					{
+						"selector": "h1",
+						"tag": "h1",
+						"text": "Notifications",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "p",
+						"tag": "p",
+						"text": "Orders, shipping updates, and shop messages show up here.",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					}
+				]
+			}
+		},
+		{
+			"state": "empty",
+			"viewport": "mobile",
+			"width": 390,
+			"height": 844,
+			"screenshot": "empty-mobile.png",
+			"ok": true,
+			"overflow": {
+				"viewportWidth": 390,
+				"scrollWidth": 390,
+				"clientWidth": 390,
+				"overflows": false,
+				"elements": []
+			},
+			"tapTargets": {
+				"minWidth": 44,
+				"minHeight": 44,
+				"elements": [],
+				"failures": []
+			},
+			"fonts": {
+				"families": [
+					"\"Liberation Sans\", \"Segoe UI\", sans-serif"
+				],
+				"elements": [
+					{
+						"selector": "h1",
+						"tag": "h1",
+						"text": "Notifications",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "p",
+						"tag": "p",
+						"text": "Orders, shipping updates, and shop messages show up here.",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					}
+				]
+			}
+		},
+		{
+			"state": "loading",
+			"viewport": "desktop",
+			"width": 1280,
+			"height": 800,
+			"screenshot": "loading-desktop.png",
+			"ok": true,
+			"overflow": {
+				"viewportWidth": 1280,
+				"scrollWidth": 1280,
+				"clientWidth": 1280,
+				"overflows": false,
+				"elements": []
+			},
+			"tapTargets": {
+				"minWidth": 44,
+				"minHeight": 44,
+				"elements": [],
+				"failures": []
+			},
+			"fonts": {
+				"families": [
+					"\"Liberation Sans\", \"Segoe UI\", sans-serif"
+				],
+				"elements": [
+					{
+						"selector": "h1",
+						"tag": "h1",
+						"text": "Notifications",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					}
+				]
+			}
+		},
+		{
+			"state": "loading",
+			"viewport": "mobile",
+			"width": 390,
+			"height": 844,
+			"screenshot": "loading-mobile.png",
+			"ok": true,
+			"overflow": {
+				"viewportWidth": 390,
+				"scrollWidth": 390,
+				"clientWidth": 390,
+				"overflows": false,
+				"elements": []
+			},
+			"tapTargets": {
+				"minWidth": 44,
+				"minHeight": 44,
+				"elements": [],
+				"failures": []
+			},
+			"fonts": {
+				"families": [
+					"\"Liberation Sans\", \"Segoe UI\", sans-serif"
+				],
+				"elements": [
+					{
+						"selector": "h1",
+						"tag": "h1",
+						"text": "Notifications",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					}
+				]
+			}
+		},
+		{
+			"state": "failed",
+			"viewport": "desktop",
+			"width": 1280,
+			"height": 800,
+			"screenshot": "failed-desktop.png",
+			"ok": true,
+			"overflow": {
+				"viewportWidth": 1280,
+				"scrollWidth": 1280,
+				"clientWidth": 1280,
+				"overflows": false,
+				"elements": []
+			},
+			"tapTargets": {
+				"minWidth": 44,
+				"minHeight": 44,
+				"elements": [
+					{
+						"selector": "button.retry",
+						"tag": "button",
+						"width": 88,
+						"height": 44,
+						"ok": true
+					}
+				],
+				"failures": []
+			},
+			"fonts": {
+				"families": [
+					"\"Liberation Sans\", \"Segoe UI\", sans-serif"
+				],
+				"elements": [
+					{
+						"selector": "h1",
+						"tag": "h1",
+						"text": "Notifications",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "p",
+						"tag": "p",
+						"text": "The shop did not send your notifications.",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "button.retry",
+						"tag": "button",
+						"text": "Retry",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					}
+				]
+			}
+		},
+		{
+			"state": "failed",
+			"viewport": "mobile",
+			"width": 390,
+			"height": 844,
+			"screenshot": "failed-mobile.png",
+			"ok": true,
+			"overflow": {
+				"viewportWidth": 390,
+				"scrollWidth": 390,
+				"clientWidth": 390,
+				"overflows": false,
+				"elements": []
+			},
+			"tapTargets": {
+				"minWidth": 44,
+				"minHeight": 44,
+				"elements": [
+					{
+						"selector": "button.retry",
+						"tag": "button",
+						"width": 88,
+						"height": 44,
+						"ok": true
+					}
+				],
+				"failures": []
+			},
+			"fonts": {
+				"families": [
+					"\"Liberation Sans\", \"Segoe UI\", sans-serif"
+				],
+				"elements": [
+					{
+						"selector": "h1",
+						"tag": "h1",
+						"text": "Notifications",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "p",
+						"tag": "p",
+						"text": "The shop did not send your notifications.",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "button.retry",
+						"tag": "button",
+						"text": "Retry",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					}
+				]
+			}
+		},
+		{
+			"state": "populated",
+			"viewport": "desktop",
+			"width": 1280,
+			"height": 800,
+			"screenshot": "populated-desktop.png",
+			"ok": true,
+			"overflow": {
+				"viewportWidth": 1280,
+				"scrollWidth": 1280,
+				"clientWidth": 1280,
+				"overflows": false,
+				"elements": []
+			},
+			"tapTargets": {
+				"minWidth": 44,
+				"minHeight": 44,
+				"elements": [],
+				"failures": []
+			},
+			"fonts": {
+				"families": [
+					"\"Liberation Sans\", \"Segoe UI\", sans-serif"
+				],
+				"elements": [
+					{
+						"selector": "h1",
+						"tag": "h1",
+						"text": "Notifications",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "span.badge",
+						"tag": "span",
+						"text": "2",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "p.band-label",
+						"tag": "p",
+						"text": "Unread",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "span.avatar",
+						"tag": "span",
+						"text": "SD",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "p.actor",
+						"tag": "p",
+						"text": "Shipping desk",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "p.message",
+						"tag": "p",
+						"text": "Your maple board shipped.",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "time",
+						"tag": "time",
+						"text": "3h",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "span.avatar",
+						"tag": "span",
+						"text": "B",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "p.actor",
+						"tag": "p",
+						"text": "Billing",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "p.message",
+						"tag": "p",
+						"text": "Payment failed for order 1842.",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "time",
+						"tag": "time",
+						"text": "5h",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "p.band-label",
+						"tag": "p",
+						"text": "Earlier",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "span.avatar",
+						"tag": "span",
+						"text": "R",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "p.actor",
+						"tag": "p",
+						"text": "Reviews",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "p.message",
+						"tag": "p",
+						"text": "How was the ceramic pour-over?",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "time",
+						"tag": "time",
+						"text": "4d",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "span.avatar",
+						"tag": "span",
+						"text": "C&",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "p.actor",
+						"tag": "p",
+						"text": "Cedar & Co.",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "p.message",
+						"tag": "p",
+						"text": "You earned $8 in store credit.",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "time",
+						"tag": "time",
+						"text": "Dec 12",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					}
+				]
+			}
+		},
+		{
+			"state": "populated",
+			"viewport": "mobile",
+			"width": 390,
+			"height": 844,
+			"screenshot": "populated-mobile.png",
+			"ok": true,
+			"overflow": {
+				"viewportWidth": 390,
+				"scrollWidth": 390,
+				"clientWidth": 390,
+				"overflows": false,
+				"elements": []
+			},
+			"tapTargets": {
+				"minWidth": 44,
+				"minHeight": 44,
+				"elements": [],
+				"failures": []
+			},
+			"fonts": {
+				"families": [
+					"\"Liberation Sans\", \"Segoe UI\", sans-serif"
+				],
+				"elements": [
+					{
+						"selector": "h1",
+						"tag": "h1",
+						"text": "Notifications",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "span.badge",
+						"tag": "span",
+						"text": "2",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "p.band-label",
+						"tag": "p",
+						"text": "Unread",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "span.avatar",
+						"tag": "span",
+						"text": "SD",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "p.actor",
+						"tag": "p",
+						"text": "Shipping desk",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "p.message",
+						"tag": "p",
+						"text": "Your maple board shipped.",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "time",
+						"tag": "time",
+						"text": "3h",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "span.avatar",
+						"tag": "span",
+						"text": "B",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "p.actor",
+						"tag": "p",
+						"text": "Billing",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "p.message",
+						"tag": "p",
+						"text": "Payment failed for order 1842.",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "time",
+						"tag": "time",
+						"text": "5h",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "p.band-label",
+						"tag": "p",
+						"text": "Earlier",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "span.avatar",
+						"tag": "span",
+						"text": "R",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "p.actor",
+						"tag": "p",
+						"text": "Reviews",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "p.message",
+						"tag": "p",
+						"text": "How was the ceramic pour-over?",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "time",
+						"tag": "time",
+						"text": "4d",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "span.avatar",
+						"tag": "span",
+						"text": "C&",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "p.actor",
+						"tag": "p",
+						"text": "Cedar & Co.",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "p.message",
+						"tag": "p",
+						"text": "You earned $8 in store credit.",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					},
+					{
+						"selector": "time",
+						"tag": "time",
+						"text": "Dec 12",
+						"fontFamily": "\"Liberation Sans\", \"Segoe UI\", sans-serif"
+					}
+				]
+			}
+		}
+	],
+	"summary": {
+		"ok": true,
+		"mobileOverflow": false,
+		"tapTargetFailures": 0,
+		"fontFamilies": [
+			"\"Liberation Sans\", \"Segoe UI\", sans-serif"
+		]
+	}
+}

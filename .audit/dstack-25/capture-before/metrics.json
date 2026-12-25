@@ -1,0 +1,1198 @@
+{
+	"url": "http://127.0.0.1:8765/",
+	"states": "/Users/fredmchale/Development/dstack-chain/.audit/dstack-25/fixture/src/notifications/NotificationList.states.md",
+	"tapTargetMin": 44,
+	"mobileWidth": 390,
+	"shots": [
+		{
+			"state": "empty",
+			"viewport": "desktop",
+			"width": 1280,
+			"height": 800,
+			"screenshot": "empty-desktop.png",
+			"ok": false,
+			"overflow": {
+				"viewportWidth": 1280,
+				"scrollWidth": 1280,
+				"clientWidth": 1280,
+				"overflows": false,
+				"elements": []
+			},
+			"tapTargets": {
+				"minWidth": 44,
+				"minHeight": 44,
+				"elements": [
+					{
+						"selector": "button",
+						"tag": "button",
+						"width": 282,
+						"height": 28,
+						"ok": false
+					},
+					{
+						"selector": "button",
+						"tag": "button",
+						"width": 282,
+						"height": 28,
+						"ok": false
+					}
+				],
+				"failures": [
+					{
+						"selector": "button",
+						"tag": "button",
+						"width": 282,
+						"height": 28,
+						"ok": false
+					},
+					{
+						"selector": "button",
+						"tag": "button",
+						"width": 282,
+						"height": 28,
+						"ok": false
+					}
+				]
+			},
+			"fonts": {
+				"families": [
+					"Inter, sans-serif"
+				],
+				"elements": [
+					{
+						"selector": "h1",
+						"tag": "h1",
+						"text": "Notifications",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p.subtitle",
+						"tag": "p",
+						"text": "Your shop inbox and recent account activity.",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p.helper",
+						"tag": "p",
+						"text": "Use the list below to see your notifications. Click a row to read more.",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "button",
+						"tag": "button",
+						"text": "Mark all read",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "button",
+						"tag": "button",
+						"text": "Open inbox",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p",
+						"tag": "p",
+						"text": "No data",
+						"fontFamily": "Inter, sans-serif"
+					}
+				]
+			}
+		},
+		{
+			"state": "empty",
+			"viewport": "mobile",
+			"width": 390,
+			"height": 844,
+			"screenshot": "empty-mobile.png",
+			"ok": false,
+			"overflow": {
+				"viewportWidth": 390,
+				"scrollWidth": 390,
+				"clientWidth": 390,
+				"overflows": false,
+				"elements": []
+			},
+			"tapTargets": {
+				"minWidth": 44,
+				"minHeight": 44,
+				"elements": [
+					{
+						"selector": "button",
+						"tag": "button",
+						"width": 169,
+						"height": 28,
+						"ok": false
+					},
+					{
+						"selector": "button",
+						"tag": "button",
+						"width": 169,
+						"height": 28,
+						"ok": false
+					}
+				],
+				"failures": [
+					{
+						"selector": "button",
+						"tag": "button",
+						"width": 169,
+						"height": 28,
+						"ok": false
+					},
+					{
+						"selector": "button",
+						"tag": "button",
+						"width": 169,
+						"height": 28,
+						"ok": false
+					}
+				]
+			},
+			"fonts": {
+				"families": [
+					"Inter, sans-serif"
+				],
+				"elements": [
+					{
+						"selector": "h1",
+						"tag": "h1",
+						"text": "Notifications",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p.subtitle",
+						"tag": "p",
+						"text": "Your shop inbox and recent account activity.",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p.helper",
+						"tag": "p",
+						"text": "Use the list below to see your notifications. Click a row to read more.",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "button",
+						"tag": "button",
+						"text": "Mark all read",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "button",
+						"tag": "button",
+						"text": "Open inbox",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p",
+						"tag": "p",
+						"text": "No data",
+						"fontFamily": "Inter, sans-serif"
+					}
+				]
+			}
+		},
+		{
+			"state": "loading",
+			"viewport": "desktop",
+			"width": 1280,
+			"height": 800,
+			"screenshot": "loading-desktop.png",
+			"ok": false,
+			"overflow": {
+				"viewportWidth": 1280,
+				"scrollWidth": 1280,
+				"clientWidth": 1280,
+				"overflows": false,
+				"elements": []
+			},
+			"tapTargets": {
+				"minWidth": 44,
+				"minHeight": 44,
+				"elements": [
+					{
+						"selector": "button",
+						"tag": "button",
+						"width": 282,
+						"height": 28,
+						"ok": false
+					},
+					{
+						"selector": "button",
+						"tag": "button",
+						"width": 282,
+						"height": 28,
+						"ok": false
+					}
+				],
+				"failures": [
+					{
+						"selector": "button",
+						"tag": "button",
+						"width": 282,
+						"height": 28,
+						"ok": false
+					},
+					{
+						"selector": "button",
+						"tag": "button",
+						"width": 282,
+						"height": 28,
+						"ok": false
+					}
+				]
+			},
+			"fonts": {
+				"families": [
+					"Inter, sans-serif"
+				],
+				"elements": [
+					{
+						"selector": "h1",
+						"tag": "h1",
+						"text": "Notifications",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p.subtitle",
+						"tag": "p",
+						"text": "Your shop inbox and recent account activity.",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p.helper",
+						"tag": "p",
+						"text": "Use the list below to see your notifications. Click a row to read more.",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "button",
+						"tag": "button",
+						"text": "Mark all read",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "button",
+						"tag": "button",
+						"text": "Open inbox",
+						"fontFamily": "Inter, sans-serif"
+					}
+				]
+			}
+		},
+		{
+			"state": "loading",
+			"viewport": "mobile",
+			"width": 390,
+			"height": 844,
+			"screenshot": "loading-mobile.png",
+			"ok": false,
+			"overflow": {
+				"viewportWidth": 390,
+				"scrollWidth": 390,
+				"clientWidth": 390,
+				"overflows": true,
+				"elements": [
+					{
+						"selector": "div.row.skeleton",
+						"tag": "div",
+						"left": -62,
+						"right": 452,
+						"width": 514
+					},
+					{
+						"selector": "span.avatar.skel-block",
+						"tag": "span",
+						"left": -45,
+						"right": -5,
+						"width": 40
+					},
+					{
+						"selector": "div.copy",
+						"tag": "div",
+						"left": 8.59,
+						"right": 421.41,
+						"width": 412.81
+					},
+					{
+						"selector": "span.skel-block.line",
+						"tag": "span",
+						"left": 8.59,
+						"right": 421.41,
+						"width": 412.81
+					},
+					{
+						"selector": "div.row.skeleton",
+						"tag": "div",
+						"left": -62,
+						"right": 452,
+						"width": 514
+					},
+					{
+						"selector": "span.avatar.skel-block",
+						"tag": "span",
+						"left": -45,
+						"right": -5,
+						"width": 40
+					},
+					{
+						"selector": "div.copy",
+						"tag": "div",
+						"left": 8.59,
+						"right": 421.41,
+						"width": 412.81
+					},
+					{
+						"selector": "span.skel-block.line",
+						"tag": "span",
+						"left": 8.59,
+						"right": 421.41,
+						"width": 412.81
+					},
+					{
+						"selector": "div.row.skeleton",
+						"tag": "div",
+						"left": -62,
+						"right": 452,
+						"width": 514
+					},
+					{
+						"selector": "span.avatar.skel-block",
+						"tag": "span",
+						"left": -45,
+						"right": -5,
+						"width": 40
+					},
+					{
+						"selector": "div.copy",
+						"tag": "div",
+						"left": 8.59,
+						"right": 421.41,
+						"width": 412.81
+					},
+					{
+						"selector": "span.skel-block.line",
+						"tag": "span",
+						"left": 8.59,
+						"right": 421.41,
+						"width": 412.81
+					}
+				]
+			},
+			"tapTargets": {
+				"minWidth": 44,
+				"minHeight": 44,
+				"elements": [
+					{
+						"selector": "button",
+						"tag": "button",
+						"width": 169,
+						"height": 28,
+						"ok": false
+					},
+					{
+						"selector": "button",
+						"tag": "button",
+						"width": 169,
+						"height": 28,
+						"ok": false
+					}
+				],
+				"failures": [
+					{
+						"selector": "button",
+						"tag": "button",
+						"width": 169,
+						"height": 28,
+						"ok": false
+					},
+					{
+						"selector": "button",
+						"tag": "button",
+						"width": 169,
+						"height": 28,
+						"ok": false
+					}
+				]
+			},
+			"fonts": {
+				"families": [
+					"Inter, sans-serif"
+				],
+				"elements": [
+					{
+						"selector": "h1",
+						"tag": "h1",
+						"text": "Notifications",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p.subtitle",
+						"tag": "p",
+						"text": "Your shop inbox and recent account activity.",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p.helper",
+						"tag": "p",
+						"text": "Use the list below to see your notifications. Click a row to read more.",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "button",
+						"tag": "button",
+						"text": "Mark all read",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "button",
+						"tag": "button",
+						"text": "Open inbox",
+						"fontFamily": "Inter, sans-serif"
+					}
+				]
+			}
+		},
+		{
+			"state": "failed",
+			"viewport": "desktop",
+			"width": 1280,
+			"height": 800,
+			"screenshot": "failed-desktop.png",
+			"ok": false,
+			"overflow": {
+				"viewportWidth": 1280,
+				"scrollWidth": 1280,
+				"clientWidth": 1280,
+				"overflows": false,
+				"elements": []
+			},
+			"tapTargets": {
+				"minWidth": 44,
+				"minHeight": 44,
+				"elements": [
+					{
+						"selector": "button",
+						"tag": "button",
+						"width": 282,
+						"height": 28,
+						"ok": false
+					},
+					{
+						"selector": "button",
+						"tag": "button",
+						"width": 282,
+						"height": 28,
+						"ok": false
+					}
+				],
+				"failures": [
+					{
+						"selector": "button",
+						"tag": "button",
+						"width": 282,
+						"height": 28,
+						"ok": false
+					},
+					{
+						"selector": "button",
+						"tag": "button",
+						"width": 282,
+						"height": 28,
+						"ok": false
+					}
+				]
+			},
+			"fonts": {
+				"families": [
+					"Inter, sans-serif"
+				],
+				"elements": [
+					{
+						"selector": "h1",
+						"tag": "h1",
+						"text": "Notifications",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p.subtitle",
+						"tag": "p",
+						"text": "Your shop inbox and recent account activity.",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p.helper",
+						"tag": "p",
+						"text": "Use the list below to see your notifications. Click a row to read more.",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "button",
+						"tag": "button",
+						"text": "Mark all read",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "button",
+						"tag": "button",
+						"text": "Open inbox",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p",
+						"tag": "p",
+						"text": "The shop did not send your notifications.",
+						"fontFamily": "Inter, sans-serif"
+					}
+				]
+			}
+		},
+		{
+			"state": "failed",
+			"viewport": "mobile",
+			"width": 390,
+			"height": 844,
+			"screenshot": "failed-mobile.png",
+			"ok": false,
+			"overflow": {
+				"viewportWidth": 390,
+				"scrollWidth": 390,
+				"clientWidth": 390,
+				"overflows": false,
+				"elements": []
+			},
+			"tapTargets": {
+				"minWidth": 44,
+				"minHeight": 44,
+				"elements": [
+					{
+						"selector": "button",
+						"tag": "button",
+						"width": 169,
+						"height": 28,
+						"ok": false
+					},
+					{
+						"selector": "button",
+						"tag": "button",
+						"width": 169,
+						"height": 28,
+						"ok": false
+					}
+				],
+				"failures": [
+					{
+						"selector": "button",
+						"tag": "button",
+						"width": 169,
+						"height": 28,
+						"ok": false
+					},
+					{
+						"selector": "button",
+						"tag": "button",
+						"width": 169,
+						"height": 28,
+						"ok": false
+					}
+				]
+			},
+			"fonts": {
+				"families": [
+					"Inter, sans-serif"
+				],
+				"elements": [
+					{
+						"selector": "h1",
+						"tag": "h1",
+						"text": "Notifications",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p.subtitle",
+						"tag": "p",
+						"text": "Your shop inbox and recent account activity.",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p.helper",
+						"tag": "p",
+						"text": "Use the list below to see your notifications. Click a row to read more.",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "button",
+						"tag": "button",
+						"text": "Mark all read",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "button",
+						"tag": "button",
+						"text": "Open inbox",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p",
+						"tag": "p",
+						"text": "The shop did not send your notifications.",
+						"fontFamily": "Inter, sans-serif"
+					}
+				]
+			}
+		},
+		{
+			"state": "populated",
+			"viewport": "desktop",
+			"width": 1280,
+			"height": 800,
+			"screenshot": "populated-desktop.png",
+			"ok": false,
+			"overflow": {
+				"viewportWidth": 1280,
+				"scrollWidth": 1280,
+				"clientWidth": 1280,
+				"overflows": false,
+				"elements": []
+			},
+			"tapTargets": {
+				"minWidth": 44,
+				"minHeight": 44,
+				"elements": [
+					{
+						"selector": "button",
+						"tag": "button",
+						"width": 282,
+						"height": 28,
+						"ok": false
+					},
+					{
+						"selector": "button",
+						"tag": "button",
+						"width": 282,
+						"height": 28,
+						"ok": false
+					}
+				],
+				"failures": [
+					{
+						"selector": "button",
+						"tag": "button",
+						"width": 282,
+						"height": 28,
+						"ok": false
+					},
+					{
+						"selector": "button",
+						"tag": "button",
+						"width": 282,
+						"height": 28,
+						"ok": false
+					}
+				]
+			},
+			"fonts": {
+				"families": [
+					"Inter, sans-serif"
+				],
+				"elements": [
+					{
+						"selector": "h1",
+						"tag": "h1",
+						"text": "Notifications",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "span.badge",
+						"tag": "span",
+						"text": "2",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p.subtitle",
+						"tag": "p",
+						"text": "Your shop inbox and recent account activity.",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p.helper",
+						"tag": "p",
+						"text": "Use the list below to see your notifications. Click a row to read more.",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "button",
+						"tag": "button",
+						"text": "Mark all read",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "button",
+						"tag": "button",
+						"text": "Open inbox",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p.band-label",
+						"tag": "p",
+						"text": "Unread",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "span.avatar",
+						"tag": "span",
+						"text": "SD",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p.actor",
+						"tag": "p",
+						"text": "Shipping desk",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p.message",
+						"tag": "p",
+						"text": "Your maple board shipped.",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "time",
+						"tag": "time",
+						"text": "3h",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "span.avatar",
+						"tag": "span",
+						"text": "B",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p.actor",
+						"tag": "p",
+						"text": "Billing",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p.message",
+						"tag": "p",
+						"text": "Payment failed for order 1842.",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "time",
+						"tag": "time",
+						"text": "5h",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p.band-label",
+						"tag": "p",
+						"text": "Earlier",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "span.avatar",
+						"tag": "span",
+						"text": "R",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p.actor",
+						"tag": "p",
+						"text": "Reviews",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p.message",
+						"tag": "p",
+						"text": "How was the ceramic pour-over?",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "time",
+						"tag": "time",
+						"text": "4d",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "span.avatar",
+						"tag": "span",
+						"text": "C&",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p.actor",
+						"tag": "p",
+						"text": "Cedar & Co.",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p.message",
+						"tag": "p",
+						"text": "You earned $8 in store credit.",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "time",
+						"tag": "time",
+						"text": "Dec 12",
+						"fontFamily": "Inter, sans-serif"
+					}
+				]
+			}
+		},
+		{
+			"state": "populated",
+			"viewport": "mobile",
+			"width": 390,
+			"height": 844,
+			"screenshot": "populated-mobile.png",
+			"ok": false,
+			"overflow": {
+				"viewportWidth": 390,
+				"scrollWidth": 390,
+				"clientWidth": 390,
+				"overflows": true,
+				"elements": [
+					{
+						"selector": "li.row.unread",
+						"tag": "li",
+						"left": 33,
+						"right": 547,
+						"width": 514
+					},
+					{
+						"selector": "div.copy",
+						"tag": "div",
+						"left": 103.59,
+						"right": 500.55,
+						"width": 396.95
+					},
+					{
+						"selector": "p.actor",
+						"tag": "p",
+						"left": 103.59,
+						"right": 500.55,
+						"width": 396.95
+					},
+					{
+						"selector": "p.message",
+						"tag": "p",
+						"left": 103.59,
+						"right": 500.55,
+						"width": 396.95
+					},
+					{
+						"selector": "time",
+						"tag": "time",
+						"left": 514.14,
+						"right": 530,
+						"width": 15.86
+					},
+					{
+						"selector": "li.row.unread",
+						"tag": "li",
+						"left": 33,
+						"right": 547,
+						"width": 514
+					},
+					{
+						"selector": "div.copy",
+						"tag": "div",
+						"left": 103.59,
+						"right": 500.55,
+						"width": 396.95
+					},
+					{
+						"selector": "p.actor",
+						"tag": "p",
+						"left": 103.59,
+						"right": 500.55,
+						"width": 396.95
+					},
+					{
+						"selector": "p.message",
+						"tag": "p",
+						"left": 103.59,
+						"right": 500.55,
+						"width": 396.95
+					},
+					{
+						"selector": "time",
+						"tag": "time",
+						"left": 514.14,
+						"right": 530,
+						"width": 15.86
+					},
+					{
+						"selector": "li.row.read",
+						"tag": "li",
+						"left": 33,
+						"right": 547,
+						"width": 514
+					},
+					{
+						"selector": "div.copy",
+						"tag": "div",
+						"left": 103.59,
+						"right": 500.16,
+						"width": 396.56
+					},
+					{
+						"selector": "p.actor",
+						"tag": "p",
+						"left": 103.59,
+						"right": 500.16,
+						"width": 396.56
+					},
+					{
+						"selector": "p.message",
+						"tag": "p",
+						"left": 103.59,
+						"right": 500.16,
+						"width": 396.56
+					},
+					{
+						"selector": "time",
+						"tag": "time",
+						"left": 513.75,
+						"right": 530,
+						"width": 16.25
+					},
+					{
+						"selector": "li.row.read",
+						"tag": "li",
+						"left": 33,
+						"right": 547,
+						"width": 514
+					},
+					{
+						"selector": "div.copy",
+						"tag": "div",
+						"left": 103.59,
+						"right": 472.42,
+						"width": 368.83
+					},
+					{
+						"selector": "p.actor",
+						"tag": "p",
+						"left": 103.59,
+						"right": 472.42,
+						"width": 368.83
+					},
+					{
+						"selector": "p.message",
+						"tag": "p",
+						"left": 103.59,
+						"right": 472.42,
+						"width": 368.83
+					},
+					{
+						"selector": "time",
+						"tag": "time",
+						"left": 486.02,
+						"right": 530,
+						"width": 43.98
+					}
+				]
+			},
+			"tapTargets": {
+				"minWidth": 44,
+				"minHeight": 44,
+				"elements": [
+					{
+						"selector": "button",
+						"tag": "button",
+						"width": 169,
+						"height": 28,
+						"ok": false
+					},
+					{
+						"selector": "button",
+						"tag": "button",
+						"width": 169,
+						"height": 28,
+						"ok": false
+					}
+				],
+				"failures": [
+					{
+						"selector": "button",
+						"tag": "button",
+						"width": 169,
+						"height": 28,
+						"ok": false
+					},
+					{
+						"selector": "button",
+						"tag": "button",
+						"width": 169,
+						"height": 28,
+						"ok": false
+					}
+				]
+			},
+			"fonts": {
+				"families": [
+					"Inter, sans-serif"
+				],
+				"elements": [
+					{
+						"selector": "h1",
+						"tag": "h1",
+						"text": "Notifications",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "span.badge",
+						"tag": "span",
+						"text": "2",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p.subtitle",
+						"tag": "p",
+						"text": "Your shop inbox and recent account activity.",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p.helper",
+						"tag": "p",
+						"text": "Use the list below to see your notifications. Click a row to read more.",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "button",
+						"tag": "button",
+						"text": "Mark all read",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "button",
+						"tag": "button",
+						"text": "Open inbox",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p.band-label",
+						"tag": "p",
+						"text": "Unread",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "span.avatar",
+						"tag": "span",
+						"text": "SD",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p.actor",
+						"tag": "p",
+						"text": "Shipping desk",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p.message",
+						"tag": "p",
+						"text": "Your maple board shipped.",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "time",
+						"tag": "time",
+						"text": "3h",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "span.avatar",
+						"tag": "span",
+						"text": "B",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p.actor",
+						"tag": "p",
+						"text": "Billing",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p.message",
+						"tag": "p",
+						"text": "Payment failed for order 1842.",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "time",
+						"tag": "time",
+						"text": "5h",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p.band-label",
+						"tag": "p",
+						"text": "Earlier",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "span.avatar",
+						"tag": "span",
+						"text": "R",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p.actor",
+						"tag": "p",
+						"text": "Reviews",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p.message",
+						"tag": "p",
+						"text": "How was the ceramic pour-over?",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "time",
+						"tag": "time",
+						"text": "4d",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "span.avatar",
+						"tag": "span",
+						"text": "C&",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p.actor",
+						"tag": "p",
+						"text": "Cedar & Co.",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "p.message",
+						"tag": "p",
+						"text": "You earned $8 in store credit.",
+						"fontFamily": "Inter, sans-serif"
+					},
+					{
+						"selector": "time",
+						"tag": "time",
+						"text": "Dec 12",
+						"fontFamily": "Inter, sans-serif"
+					}
+				]
+			}
+		}
+	],
+	"summary": {
+		"ok": false,
+		"mobileOverflow": true,
+		"tapTargetFailures": 16,
+		"fontFamilies": [
+			"Inter, sans-serif"
+		]
+	}
+}

@@ -1,0 +1,10 @@
+:root {
+  --color-primary: #1A73E8;
+  --color-on-primary: #ffffff;
+  --color-surface: #f3efe7;
+  --color-ink: #221c18;
+  --color-muted: #6d645c;
+  --color-line: #eee6db;
+  --color-avatar: #efe6d8;
+  --color-skeleton: #e8e0d4;
+}

@@ -1,0 +1,25 @@
+lint  .audit/dstack-25/fixture, 9 files
+errors 23
+  src/components/Badge.js:2 function Badge( needs tabular-nums or .monospacedDigit().
+  src/notifications/NotificationList.js:94 numeric readout needs tabular-nums or .monospacedDigit().
+  src/notifications/notifications.css:3 hard-coded hex #f3efe7. Use a token.
+  src/notifications/notifications.css:4 hard-coded hex #221c18. Use a token.
+  src/notifications/notifications.css:5 unapproved fallback font Inter.
+  src/notifications/notifications.css:32 hard-coded hex #6d645c. Use a token.
+  src/notifications/notifications.css:38 hard-coded hex #6d645c. Use a token.
+  src/notifications/notifications.css:47 .actions button height 28px is under 44px.
+  src/notifications/notifications.css:52 hard-coded hex #C45C26. Use a token.
+  src/notifications/notifications.css:53 hard-coded hex #fff. Use a token.
+  src/notifications/notifications.css:58 .badge needs tabular-nums or .monospacedDigit().
+  src/notifications/notifications.css:67 hard-coded hex #fff. Use a token.
+  src/notifications/notifications.css:75 hard-coded hex #e4dcd0. Use a token.
+  src/notifications/notifications.css:77 hard-coded hex #fff. Use a token.
+  src/notifications/notifications.css:83 hard-coded hex #6d645c. Use a token.
+  src/notifications/notifications.css:104 hard-coded hex #eee6db. Use a token.
+  src/notifications/notifications.css:106 hard-coded hex #fff. Use a token.
+  src/notifications/notifications.css:110 .row.unread .message needs tabular-nums or .monospacedDigit().
+  src/notifications/notifications.css:124 hard-coded hex #efe6d8. Use a token.
+  src/notifications/notifications.css:125 hard-coded hex #3f342c. Use a token.
+  src/notifications/notifications.css:140 hard-coded hex #6d645c. Use a token.
+  src/notifications/notifications.css:149 hard-coded hex #6d645c. Use a token.
+  src/notifications/notifications.css:175 hard-coded hex #e8e0d4. Use a token.

@@ -1,0 +1,2 @@
+lint  .audit/dstack-25/fixture/src/notifications, 2 files
+errors 0

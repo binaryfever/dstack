@@ -1,0 +1,190 @@
+body {
+  margin: 0;
+  background: #f3efe7;
+  color: #221c18;
+  font-family: Inter, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.shell {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem 3rem;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+h1 {
+  flex: 1;
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin: 0 0 0.75rem;
+  color: #6d645c;
+  font-size: 0.9rem;
+}
+
+.helper {
+  margin: 0 0 1rem;
+  color: #6d645c;
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+}
+
+.actions button {
+  flex: 1;
+  height: 28px;
+  border: 0;
+  border-radius: 999px;
+  background: #C45C26;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.panel {
+  min-height: 18rem;
+  overflow: hidden;
+  border: 1px solid #e4dcd0;
+  border-radius: 0.9rem;
+  background: #fff;
+  padding: 0.75rem;
+}
+
+.band-label {
+  margin: 0.5rem 0.25rem;
+  color: #6d645c;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.85rem;
+  align-items: center;
+  min-width: 480px;
+  margin: 0 0 0.6rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid #eee6db;
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+}
+
+.row.unread .message {
+  font-weight: 700;
+}
+
+.row.read {
+  opacity: 0.72;
+}
+
+.avatar {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #efe6d8;
+  color: #3f342c;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.copy {
+  min-width: 0;
+}
+
+.actor,
+.message {
+  margin: 0;
+}
+
+.actor {
+  color: #6d645c;
+  font-size: 0.82rem;
+}
+
+.message {
+  margin-top: 0.15rem;
+}
+
+time {
+  color: #6d645c;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.empty,
+.failed,
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 16rem;
+  padding: 2rem 1.25rem;
+  text-align: center;
+}
+
+.empty p,
+.failed p {
+  max-width: 22rem;
+  margin: 0.9rem 0 0;
+}
+
+.skel-block {
+  background: #e8e0d4;
+}
+
+.line {
+  display: block;
+  height: 0.7rem;
+  border-radius: 999px;
+}
+
+.line + .line {
+  margin-top: 0.45rem;
+}
+
+.line.short {
+  width: 42%;
+}

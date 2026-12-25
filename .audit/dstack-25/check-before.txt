@@ -1,0 +1,10 @@
+rules  product-rules.md, 9 rules
+table  src/notifications/NotificationList.states.md, 2 surfaces
+
+errors 1
+  src/notifications/NotificationList.js:116 "No data" breaks C-empty-state (product-rules.md:11). Empty copy names what will appear here, never "No data".
+
+notes 1
+  unlisted NotificationRow. product-rules.md does not list it. First seen in src/notifications/NotificationList.states.md.
+
+proposals 0
