@@ -32,6 +32,7 @@ usage: dstack experience rubric
 usage: dstack experience score <screen> --actor agent|judge --judgment <file>
 usage: dstack experience compare <agent-score> <judge-score>
 usage: dstack capture --url <url> --states <path/to/Screen.states.md> --out <dir>
+usage: dstack lint [path]
 `
 
 function git(repo: string, args: readonly string[]): string | null {
@@ -171,6 +172,10 @@ async function main(argv: readonly string[]): Promise<Exit> {
 	if (argv[0] === 'capture') {
 		const { captureCommand } = await import('./capture.ts')
 		return captureCommand(argv.slice(1))
+	}
+	if (argv[0] === 'lint') {
+		const { lintCommand } = await import('./lint.ts')
+		return lintCommand(argv.slice(1))
 	}
 	if (argv[0] === 'gate') {
 		const root = repoRoot()

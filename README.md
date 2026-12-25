@@ -76,7 +76,7 @@ Node 22 runs the scripts. TypeScript is a dev dependency for `npm test` and `npm
 
 ## Command reference
 
-`check`, `accept`, `gate`, `experience`, and `capture` are subcommands of `skills/dstack/scripts/dstack.ts`. `check`, `accept`, `gate`, and `experience` need a git checkout. Drop the `usage:` prefix when you invoke the script. An unknown subcommand prints the usage block and exits 2. A `check` with extra arguments does the same. Shape errors print the usage block and exit 2. Rejected keys print their own stderr (`Bad key ...`).
+`check`, `accept`, `gate`, `experience`, `capture`, and `lint` are subcommands of `skills/dstack/scripts/dstack.ts`. `check`, `accept`, `gate`, and `experience` need a git checkout. Drop the `usage:` prefix when you invoke the script. An unknown subcommand prints the usage block and exits 2. A `check` with extra arguments does the same. Shape errors print the usage block and exit 2. Rejected keys print their own stderr (`Bad key ...`).
 
 ```text
 node --experimental-strip-types <dstack>/skills/dstack/scripts/dstack.ts
@@ -93,9 +93,10 @@ usage: dstack experience rubric
 usage: dstack experience score <screen> --actor agent|judge --judgment <file>
 usage: dstack experience compare <agent-score> <judge-score>
 usage: dstack capture --url <url> --states <path/to/Screen.states.md> --out <dir>
+usage: dstack lint [path]
 ```
 
-The accept contract is under Accept. The gate contract is under Gate. The experience contract is under Experience. The capture contract is under Capture.
+The accept contract is under Accept. The gate contract is under Gate. The experience contract is under Experience. The capture contract is under Capture. The lint contract is under Lint.
 
 ### Check
 
@@ -139,6 +140,16 @@ node --experimental-strip-types <dstack>/skills/dstack/scripts/dstack.ts capture
 The command reads the table, then opens each required state at desktop `1280x800` and mobile `390x844`. A `remote` row captures `empty`, `loading`, `failed`, and `populated`. A `local` row captures `empty` and `populated`. A `static` row captures `populated`. Capture sets the `state` query parameter on `--url` to the state name. The page uses that parameter to hold empty, loading, failed, or populated.
 
 Each shot is `<state>-desktop.png` or `<state>-mobile.png` in `--out`. Capture also writes `contact-sheet.png` with every shot and `metrics.json` with one DOM report per shot. Each report records 390px horizontal overflow on the mobile viewport, visible interactive tap targets against a `44x44` minimum, and computed `font-family` values for text elements. `summary.ok` is false when a mobile shot overflows or any tap target is under 44px. Metric misses stay in the JSON. Exit 0 writes those files. Exit 1 is a server or render failure. Exit 2 is a bad invocation or an unreadable state table. The browser closes on success, failure, and interrupt.
+
+## Lint
+
+`lint` statically scans UI source for visual-constraint violations before a screen is captured. It does not need a git checkout or a browser. Pass a file or directory. Omit the path to scan the current directory.
+
+```text
+node --experimental-strip-types <dstack>/skills/dstack/scripts/dstack.ts lint [path]
+```
+
+The scanner reads `.css`, `.scss`, `.html`, `.tsx`, `.jsx`, `.ts`, `.js`, `.vue`, `.svelte`, and `.swift` files. It flags a hard-coded hex value, an unapproved fallback font (`Inter`, `IBM Plex Sans`), a numeric readout that lacks `tabular-nums` or `.monospacedDigit()`, and an interactive control whose written size is under 44px. Hex on a CSS custom property or in a `tokens.css` file is a token declaration. `Inter` or `IBM Plex Sans` is approved when `product-rules.md` or `DESIGN.md` names that typeface. Exit 0 means no findings. Exit 1 means fix the findings. Exit 2 is a bad invocation or an unreadable path.
 
 ## Playbooks
 
