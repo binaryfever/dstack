@@ -76,7 +76,7 @@ Node 22 runs the scripts. TypeScript is a dev dependency for `npm test` and `npm
 
 ## Command reference
 
-`check`, `accept`, `gate`, and `experience` are subcommands of `skills/dstack/scripts/dstack.ts`. Each subcommand needs a git checkout. Drop the `usage:` prefix when you invoke the script. An unknown subcommand prints the usage block and exits 2. A `check` with extra arguments does the same. Shape errors print the usage block and exit 2. Rejected keys print their own stderr (`Bad key ...`).
+`check`, `accept`, `gate`, `experience`, and `capture` are subcommands of `skills/dstack/scripts/dstack.ts`. `check`, `accept`, `gate`, and `experience` need a git checkout. Drop the `usage:` prefix when you invoke the script. An unknown subcommand prints the usage block and exits 2. A `check` with extra arguments does the same. Shape errors print the usage block and exit 2. Rejected keys print their own stderr (`Bad key ...`).
 
 ```text
 node --experimental-strip-types <dstack>/skills/dstack/scripts/dstack.ts
@@ -92,9 +92,10 @@ usage: dstack gate <key> --skip <reason>
 usage: dstack experience rubric
 usage: dstack experience score <screen> --actor agent|judge --judgment <file>
 usage: dstack experience compare <agent-score> <judge-score>
+usage: dstack capture --url <url> --states <path/to/Screen.states.md> --out <dir>
 ```
 
-The accept contract is under Accept. The gate contract is under Gate. The experience contract is under Experience.
+The accept contract is under Accept. The gate contract is under Gate. The experience contract is under Experience. The capture contract is under Capture.
 
 ### Check
 
@@ -126,6 +127,18 @@ A catalog that already matches the scan prints `dstack-init unchanged` and the d
 When the scan finds a design-system package, those symbols merge into the same show and the same digest. The package roots are `packages/ui`, `packages/tokens`, `packages/components`, and `packages/design-system`. A `dstack-design-system` fence in `DESIGN.md` adds roots. `design-system.figma.json` adds symbols from that file.
 
 Exit 0 covers show, write, and unchanged. Exit 2 is a refusal or a bad invocation. Write refuses with `dstack-init refuse table-dirty` while those tables remain in the diff. `digest-mismatch` means the digest is stale. Run show again.
+
+## Capture
+
+`capture` screenshots a running screen. It does not need a git checkout. Pass the page URL, the screen's `*.states.md` table, and an output directory.
+
+```text
+node --experimental-strip-types <dstack>/skills/dstack/scripts/dstack.ts capture --url <url> --states path/to/Screen.states.md --out <dir>
+```
+
+The command reads the table, then opens each required state at desktop `1280x800` and mobile `390x844`. A `remote` row captures `empty`, `loading`, `failed`, and `populated`. A `local` row captures `empty` and `populated`. A `static` row captures `populated`. Capture sets the `state` query parameter on `--url` to the state name. The page uses that parameter to hold empty, loading, failed, or populated.
+
+Each shot is `<state>-desktop.png` or `<state>-mobile.png` in `--out`. Capture also writes `contact-sheet.png` with every shot. Exit 0 writes those files. Exit 1 is a server or render failure. Exit 2 is a bad invocation or an unreadable state table. The browser closes on success, failure, and interrupt.
 
 ## Playbooks
 

@@ -31,6 +31,7 @@ usage: dstack gate <key> --skip <reason>
 usage: dstack experience rubric
 usage: dstack experience score <screen> --actor agent|judge --judgment <file>
 usage: dstack experience compare <agent-score> <judge-score>
+usage: dstack capture --url <url> --states <path/to/Screen.states.md> --out <dir>
 `
 
 function git(repo: string, args: readonly string[]): string | null {
@@ -165,8 +166,12 @@ function settle(argv: readonly string[]): 0 | 2 {
 	return 0
 }
 
-function main(argv: readonly string[]): Exit {
+async function main(argv: readonly string[]): Promise<Exit> {
 	if (argv[0] === 'accept') return settle(argv)
+	if (argv[0] === 'capture') {
+		const { captureCommand } = await import('./capture.ts')
+		return captureCommand(argv.slice(1))
+	}
 	if (argv[0] === 'gate') {
 		const root = repoRoot()
 		if (root == null) {
@@ -244,4 +249,4 @@ function main(argv: readonly string[]): Exit {
 	return value.findings.length > 0 ? 1 : 0
 }
 
-process.exit(main(process.argv.slice(2)))
+process.exit(await main(process.argv.slice(2)))
