@@ -15,6 +15,7 @@
     "skills/dstack-init/scripts/**/*.ts",
     "skills/dstack-verify/scripts/**/*.ts",
     "skills/dstack-eval/scripts/**/*.ts",
-    "skills/dstack-interrogate/scripts/**/*.ts"
+    "skills/dstack-interrogate/scripts/**/*.ts",
+    "skills/dstack-arena/scripts/**/*.ts"
   ]
 }

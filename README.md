@@ -173,6 +173,28 @@ because: <one line>
 
 `score` prints one pass or fail line per principle and a final `result pass` or `result fail`. Exit 0 means every principle passed. Exit 1 means at least one principle failed. Exit 2 is a bad invocation, a missing capture file, or an unreadable judgment. A fail does not edit `product-rules.md`.
 
+## Arena
+
+`/dstack-arena` collects 2 or 3 competing structural layout pitches before the explore Step 4 hard stop. It is a sibling skill. Isolated subagents write the pitches. The builder does not write those pitches. The script is `skills/dstack-arena/scripts/arena.ts`. It does not need a git checkout.
+
+```text
+node --experimental-strip-types <dstack>/skills/dstack-arena/scripts/arena.ts prepare --brief <file> --rules product-rules.md --out <dir> --count 2|3
+node --experimental-strip-types <dstack>/skills/dstack-arena/scripts/arena.ts collect --dir <dir>
+```
+
+`prepare` reads the screen brief and `product-rules.md`, then writes one isolated `runner-N` directory per pitch. Each directory gets the same `packet.md`: the brief, the pitch format, the product rules, and the 7 principles. `--count` is `2` or `3`. `--out` must not already exist. The skill reads the `arena runners` line in `.cursor/rules/pstack-models.mdc`. It spawns 2 isolated subagents when that line names 1 or 2 models, and 3 when it names 3 or more. Each runner writes `pitch.md` in its own directory and does not read another runner.
+
+A pitch differs in layout, hierarchy, or interaction model. The required sections are `structure`, `spatial-sketch`, `structure-and-flow`, `omitted`, `rules-reused`, and `tradeoffs`. `spatial-sketch` is a 5-8 line ASCII wireframe.
+
+```text
+# pitch
+
+## structure
+<one line naming the layout, hierarchy, or interaction model>
+```
+
+`collect` reads `runner-1/pitch.md` through `runner-N/pitch.md`. Exit 0 prints the pitches and `stop  Step 4`. Exit 1 means two pitches share a structure line or a sketch. Exit 2 is a bad invocation, a missing pitch, or a malformed pitch. The skill then stops and asks the user to choose or graft. It does not write `<Screen>.states.md` or edit UI files.
+
 ## Playbooks
 
 Each job is a skill. The table names the job. The skill file holds the procedure.
@@ -185,6 +207,7 @@ Each job is a skill. The table names the job. The skill file holds the procedure
 | `/dstack-verify` | Generate a `.dstack-verify/` harness in the product repo and drive the states `source` requires. Check lists those sets. A missing state table stops the skill. This skill ships no screen. See `skills/dstack-verify/SKILL.md`. |
 | `/dstack-eval` | Compare a skill run with a no-skill run. The directory `skills/dstack-eval` is absent. `/dstack` stops when that named skill is missing. |
 | `/dstack-interrogate` | Grade a `dstack capture` contact sheet and `metrics.json` against the 7 principles with a separate vision model. The command contract is under Interrogate. See `skills/dstack-interrogate/SKILL.md`. |
+| `/dstack-arena` | Collect 2 or 3 competing structural layout pitches from isolated subagents and stop at the explore Step 4 hard stop. The command contract is under Arena. See `skills/dstack-arena/SKILL.md`. |
 
 Design-system load belongs to the catalog script. Corrections belong to `check`. The gate record is under Gate. Experience scoring is under Experience.
 
