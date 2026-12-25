@@ -54,6 +54,18 @@ skills/dstack/
   scripts/                          # Deterministic checker (dstack.ts, model.ts, tests, fixtures)
 ```
 
+## Quickstart
+
+From the product repo, symlink the skill and copy the starter rules file. `<dstack>` is the directory that contains `skills/`.
+
+```text
+mkdir -p .cursor/skills
+ln -s <dstack>/skills/dstack .cursor/skills/dstack
+cp <dstack>/templates/product-rules.starter.md product-rules.md
+```
+
+The symlink lands at `.cursor/skills/dstack`. Copy the starter only when the product has no `product-rules.md`. Edit the starter so it names this product's tokens, reuse rules, and forbidden defaults. `/dstack-init` writes the `C-`, `P-`, and `T-` catalog when that file has no rule headings.
+
 ## Install
 
 Copy each folder under `skills/` into the product repo's `.cursor/skills/` directory, or install this repo as a Cursor plugin. The plugin manifest is `.cursor-plugin/plugin.json`. The product repo keeps `product-rules.md` at its root. A copy install puts `dstack.ts` at `.cursor/skills/dstack/scripts/dstack.ts` and `init.ts` at `.cursor/skills/dstack-init/scripts/init.ts`.
