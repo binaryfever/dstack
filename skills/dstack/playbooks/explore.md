@@ -12,19 +12,17 @@ Use this playbook for any new screen or redesign. Do not write UI code or `<Scre
 
 Write one sentence naming the single primary job of the screen (`principles/one-primary-job.md`). List any secondary actions separately and explain how they will stay subordinate.
 
-## 3. Pitch 3 structurally different approaches
+## 3. Pitch structurally different approaches
 
-Present 3 options that differ in **layout, hierarchy, or interaction model**—not color swaps, spacing tweaks, or font changes. For example: a scannable table with inline expansion, a split master-detail pane, or a focused single-column queue.
+Call `/dstack-arena`. Isolated subagents write 2 or 3 competing structural pitches. Do not write those pitches yourself. Do not pick a layout.
 
-For each option, include:
+The screen brief is the human request plus the primary-job sentence from Step 2. If `/dstack-arena` is missing from this repo, stop.
 
-- **Spatial sketch:** a compact 5–8 line ASCII wireframe showing the layout hierarchy.
-- **Structure & flow:** how the user completes the primary job step by step.
-- **What is omitted:** what chrome, panels, or secondary details stay off the default view (`principles/subtract-before-adding.md`).
-- **Existing rules reused:** `C-`, `P-`, and `T-` IDs from `product-rules.md` (`principles/reuse-before-inventing.md`).
-- **Tradeoffs:** where this approach wins and where it breaks down (density, mobile/narrow viewports, empty/failed/large-data states).
+`/dstack-arena` reads the `arena runners` line in `.cursor/rules/pstack-models.mdc`. If that line is missing, stop. Do not pick a model. Model roles stay configurable in that file.
 
-End with a 1-sentence recommendation naming which option you would pick and why.
+Each pitch names a layout, hierarchy, or interaction model, not a color swap. The required sections are `structure`, `spatial-sketch`, `structure-and-flow`, `omitted`, `rules-reused`, and `tradeoffs`.
+
+If arena collect exits 1 or 2, paste the output and stop.
 
 ## 4. Stop for user selection
 
@@ -54,7 +52,7 @@ Only after the user selects an approach:
    > Note: If implementation reveals that the chosen layout breaks on narrow viewports or a required state, stop and flag the friction to the user instead of silently hacking around it.
 
 2. Implement the UI for the chosen approach across every required state, reusing `product-rules.md` components, patterns, and tokens.
-3. If the UI can be rendered, run `playbooks/critique.md` on the rendered output before finalizing.
+3. If the UI can be rendered, run `playbooks/critique.md` on the rendered output before finalizing. Critique calls `/dstack-interrogate`. The builder model never grades its own UI.
 4. Run the verification gate from the product repo:
 
 ```text

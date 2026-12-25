@@ -49,6 +49,8 @@ A rule in the `machine` column is a state machine. Fill its slots. Do not wrap i
 
 From the product repo, run `node --experimental-strip-types <directory of this file>/scripts/dstack.ts check <table>`.
 
+`playbooks/explore.md` Step 3 calls `/dstack-arena`. `playbooks/critique.md` calls `/dstack-interrogate`. Model roles live in `.cursor/rules/pstack-models.mdc`. The builder model never grades its own UI.
+
 `playbooks/critique.md` and `playbooks/refine.md` also run `dstack lint` and `dstack capture` as mandatory verification gates alongside that check.
 
 Fix every error. The error names the rule and its line in `product-rules.md`.
