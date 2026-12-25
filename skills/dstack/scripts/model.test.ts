@@ -407,6 +407,16 @@ test('table correction bullets stay soft and do not scan as forbids', () => {
 	assert.ok(value.notes.some((note) => note.type === 'corrected' && note.rule === 'C-empty-state'))
 })
 
+test('critique and refine require lint, capture, and check as verification gates', () => {
+	for (const name of ['critique.md', 'refine.md']) {
+		const text = readFileSync(join(root, 'skills/dstack/playbooks', name), 'utf8')
+		assert.match(text, /dstack\.ts lint/, name)
+		assert.match(text, /dstack\.ts capture --url/, name)
+		assert.match(text, /dstack\.ts check/, name)
+		assert.match(text, /mandatory/, name)
+	}
+})
+
 test('the readme lists each playbook and dstack points at the siblings', () => {
 	const readme = readFileSync(join(root, 'README.md'), 'utf8')
 	const skill = readFileSync(join(root, 'skills/dstack/SKILL.md'), 'utf8')

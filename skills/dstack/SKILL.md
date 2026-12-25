@@ -49,6 +49,8 @@ A rule in the `machine` column is a state machine. Fill its slots. Do not wrap i
 
 From the product repo, run `node --experimental-strip-types <directory of this file>/scripts/dstack.ts check <table>`.
 
+`playbooks/critique.md` and `playbooks/refine.md` also run `dstack lint` and `dstack capture` as mandatory verification gates alongside that check.
+
 Fix every error. The error names the rule and its line in `product-rules.md`.
 
 When a reviewer corrects how a rule was used, fix the screen and add `- <rule id>: <what changed>` under `## Corrections`.
