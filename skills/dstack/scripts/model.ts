@@ -170,6 +170,7 @@ export type CorrectionLoad =
 	| { ok: false; errors: readonly CorrectionLoadError[] }
 
 const CORRECTION_BULLET = /^- ([CPT]-[a-z0-9-]+): (.+)$/
+const CORRECTION_FORMAT = /^- (\S+): (.+)$/
 const UNCHECKED_REASON = 'no quoted phrase' as const
 
 function quotedLiterals(text: string): string[] {
@@ -505,18 +506,33 @@ export function parseTable(path: TablePath, text: string): { table: StateTable; 
 		cursor += 1
 		while (cursor < lines.length) {
 			const line = lines[cursor] ?? ''
-			if (line.trim() === '') {
+			const trimmed = line.trim()
+			if (trimmed === '') {
 				cursor += 1
 				continue
 			}
-			const match = CORRECTION_BULLET.exec(line.trim())
-			if (match == null) break
-			corrections.push({
-				table: path,
-				line: cursor + 1,
-				rule: ruleId(match[1] ?? ''),
-				text: (match[2] ?? '').trim(),
-			})
+			if (trimmed.startsWith('#')) break
+			if (CORRECTION_FORMAT.exec(trimmed) == null) {
+				if (/^[-*+]/.test(trimmed)) {
+					findings.push({
+						type: 'syntax',
+						at: { path, line: cursor + 1 },
+						problem: 'Correction bullet must be - <id>: <change>.',
+					})
+					cursor += 1
+					continue
+				}
+				break
+			}
+			const match = CORRECTION_BULLET.exec(trimmed)
+			if (match != null) {
+				corrections.push({
+					table: path,
+					line: cursor + 1,
+					rule: ruleId(match[1] ?? ''),
+					text: (match[2] ?? '').trim(),
+				})
+			}
 			cursor += 1
 		}
 	}
