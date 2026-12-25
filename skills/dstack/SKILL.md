@@ -13,9 +13,10 @@ Read `product-rules.md` at the repo root. If it is missing, stop and tell the us
 Classify the request and open the matching playbook before taking action:
 
 - **New screen or redesign** -> read `playbooks/explore.md` (do not write UI code before completing its stop point).
+- **Targeted fix or polish on an existing screen** -> read `playbooks/refine.md` (do not pitch 3 new layouts; escalate to `playbooks/explore.md` if structural).
 - **Critique or review existing UI** -> read `playbooks/critique.md`.
 
-If the task mixes both, start with `playbooks/explore.md` and run `playbooks/critique.md` after building.
+If the task mixes exploration or refinement with review, start with `playbooks/explore.md` or `playbooks/refine.md` and run `playbooks/critique.md` after building.
 
 ## Principles index
 
