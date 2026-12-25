@@ -2,6 +2,58 @@
 
 dstack is a Cursor skill pack and a Node CLI. It checks a product screen against the root file `product-rules.md`. The screen has a `*.states.md` state table. The check grades reuse of the components, patterns, and tokens that file names. A gap on one screen is a note. The same gap on two or more screens is a proposal. The check leaves `product-rules.md` unchanged.
 
+`/dstack` also runs a 3-layer workflow: `explore`, `refine`, and `critique`. Short design principles sit beside `product-rules.md`. The TypeScript checker is the verification gate.
+
+## Workflow
+
+`/dstack` routes each request to one of three playbooks:
+
+1. **explore (`playbooks/explore.md`):** Use for a new screen or redesign. Before writing UI code, state the screen's single primary job, pitch 3 structurally different layout/interaction approaches with tradeoffs (not color swaps), and stop for user selection or grafting.
+2. **refine (`playbooks/refine.md`):** Use for a targeted fix or polish on an existing screen whose layout is already settled. Do not pitch 3 new layouts. Escalate to `explore` if the change is structural. When flaws are unspecified, run `critique` first.
+3. **critique (`playbooks/critique.md`):** Use to review existing UI. Run an adversarial review on rendered output or screenshots against the principles, keeping only findings backed by concrete evidence.
+
+Ground decisions in the principles under `skills/dstack/principles/` and the repo's `product-rules.md`. After a build or fix, write `<Screen>.states.md` next to the screen's entry file, implement by reusing the components, patterns, and tokens named in `product-rules.md`, then run the checker. Repeated gaps across two screens become proposed edits to `product-rules.md` (never applied automatically).
+
+## Principles
+
+All seven principles live in `skills/dstack/principles/`:
+
+- `skills/dstack/principles/one-primary-job.md` — Give each screen one dominant job; keep secondary actions subordinate.
+- `skills/dstack/principles/subtract-before-adding.md` — Remove redundant chrome, wrappers, and noise before adding elements.
+- `skills/dstack/principles/affordance-over-instruction.md` — Make the next action obvious from layout and controls, not explanatory prose.
+- `skills/dstack/principles/reuse-before-inventing.md` — Reuse `C-`, `P-`, and `T-` rules from `product-rules.md` before inventing variants.
+- `skills/dstack/principles/density-and-proportion.md` — Match density and visual scales to the actual data range so variance and alignment read at a glance.
+- `skills/dstack/principles/typography-does-the-work.md` — Build hierarchy with type scale, weight, spacing, and tabular numerals before adding borders or fills.
+- `skills/dstack/principles/real-data-and-edges.md` — Design and verify against messy, narrow-screen, and edge-case data rather than idealized placeholders.
+
+Edit those files to match your own design taste, and keep the 1-line index in `skills/dstack/SKILL.md` in sync.
+
+From the product repo, run:
+
+```text
+node --experimental-strip-types <skill-dir>/scripts/dstack.ts check <table>
+```
+
+## Skill structure
+
+```text
+skills/dstack/
+  SKILL.md                          # Thin router + inline principles index
+  playbooks/
+    explore.md                      # Diverge-before-converge flow for new screens/redesigns
+    refine.md                       # Targeted fixes without redesigning
+    critique.md                     # Adversarial, evidence-only review playbook
+  principles/
+    one-primary-job.md
+    subtract-before-adding.md
+    affordance-over-instruction.md
+    reuse-before-inventing.md
+    density-and-proportion.md
+    typography-does-the-work.md
+    real-data-and-edges.md
+  scripts/                          # Deterministic checker (dstack.ts, model.ts, tests, fixtures)
+```
+
 ## Install
 
 Copy each folder under `skills/` into the product repo's `.cursor/skills/` directory, or install this repo as a Cursor plugin. The plugin manifest is `.cursor-plugin/plugin.json`. The product repo keeps `product-rules.md` at its root. A copy install puts `dstack.ts` at `.cursor/skills/dstack/scripts/dstack.ts` and `init.ts` at `.cursor/skills/dstack-init/scripts/init.ts`.
