@@ -11,7 +11,7 @@ Use this playbook for targeted visual, copy, density, alignment, or state fixes 
 ## 2. Scope check (escalate if structural)
 
 State the exact 1–3 flaws being fixed and which principle or rule each violates.
-- If the user did not name specific flaws, render the screen and run `playbooks/critique.md` first to identify the top 1–3 principle violations before editing.
+- If the user did not name specific flaws, run `dstack lint` on the screen source and `dstack capture` with the screen's `<Screen>.states.md`, then run `playbooks/critique.md` on that evidence to identify the top 1–3 principle violations before editing.
 - **Stop and switch to `playbooks/explore.md`** if the requested change alters the screen's primary job, adds a major new surface, or requires restructuring the layout hierarchy.
 
 ## 3. Apply surgical fixes
@@ -27,9 +27,13 @@ State the exact 1–3 flaws being fixed and which principle or rule each violate
 
 ## 5. Verify
 
-1. If the UI can be rendered, run `playbooks/critique.md` on the rendered output (desktop and 390px), explicitly confirming the named flaws are fixed with no regressions.
-2. Run the verification gate from the product repo:
+1. Run `playbooks/critique.md` on the capture output (desktop and 390px), explicitly confirming the named flaws are fixed with no regressions.
+2. Run the mandatory verification gates from the product repo:
 
 ```text
+node --experimental-strip-types <skill-dir>/scripts/dstack.ts lint <screen-source>
+node --experimental-strip-types <skill-dir>/scripts/dstack.ts capture --url <url> --states <table> --out <dir>
 node --experimental-strip-types <skill-dir>/scripts/dstack.ts check <table>
 ```
+
+`dstack lint` and `dstack capture` are mandatory alongside `dstack.ts check`. Do not finish while lint reports findings, capture exits non-zero, `metrics.json` has `summary.ok` false, or check reports findings.

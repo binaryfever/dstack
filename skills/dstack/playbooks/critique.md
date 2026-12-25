@@ -4,9 +4,17 @@ Use this playbook to review rendered UI for generic layout, clutter, unclear aff
 
 ## 1. Gather concrete evidence
 
-- Inspect actual **rendered output or screenshots** across the states that matter (`populated`, `empty`, `loading`, `failed`) and at least one narrow or stressed viewport when available.
+Run the mandatory evidence gates from the product repo before writing findings:
+
+```text
+node --experimental-strip-types <skill-dir>/scripts/dstack.ts lint <screen-source>
+node --experimental-strip-types <skill-dir>/scripts/dstack.ts capture --url <url> --states path/to/Screen.states.md --out <dir>
+```
+
+- Lint the screen's source. Capture every required state from the screen's `<Screen>.states.md` at desktop `1280x800` and mobile `390x844`.
+- Read `contact-sheet.png` and `metrics.json` from the capture directory. Treat lint findings, mobile overflow, tap targets under 44px, and computed fonts as evidence.
 - Read `product-rules.md`, the screen's `<Screen>.states.md`, and all files in `principles/`.
-- If rendered output or screenshots are unavailable, say so explicitly and limit findings to verifiable code/state-table evidence—do not speculate about visual appearance.
+- If lint or capture cannot run, stop and say so. Do not speculate about visual appearance.
 
 ## 2. Attack against the principles
 
@@ -37,10 +45,12 @@ List findings ordered by severity:
 
 If no principle violations survive the evidence bar, say so directly.
 
-## 5. Close with the checker
+## 5. Close with the verification gates
 
-After applying fixes:
+After applying fixes, or when the review made no edits:
 
 - Record any rule-usage correction in `<Screen>.states.md` under `## Corrections` as `- <rule id>: <what changed>`.
+- Re-run `dstack lint` on the screen source and `dstack capture` with the same `--url`, `--states`, and `--out`. Both are mandatory verification gates alongside `dstack.ts check`.
 - Run `node --experimental-strip-types <skill-dir>/scripts/dstack.ts check <table>`.
+- Do not finish while lint reports findings, capture exits non-zero, `metrics.json` has `summary.ok` false, or check reports findings.
 - Do not edit `product-rules.md` in this change; report any checker proposals separately under `## Rule proposals (not applied)`.
