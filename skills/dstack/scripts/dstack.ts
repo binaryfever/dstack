@@ -45,7 +45,16 @@ function repoRoot(): string | null {
 	return top == null ? null : top.trim()
 }
 
-function changedPaths(root: string): Set<string> {
+function untrackedPaths(root: string): Set<string> {
+	const names = new Set<string>()
+	const untracked = git(root, ['ls-files', '--others', '--exclude-standard']) ?? ''
+	for (const line of untracked.split('\n')) {
+		if (line.trim() !== '') names.add(line.trim())
+	}
+	return names
+}
+
+function changedPaths(root: string, untracked: ReadonlySet<string>): Set<string> {
 	const base =
 		git(root, ['merge-base', 'HEAD', '@{upstream}']) ??
 		git(root, ['rev-parse', '--verify', 'origin/HEAD']) ??
@@ -55,10 +64,7 @@ function changedPaths(root: string): Set<string> {
 	for (const line of (diff ?? '').split('\n')) {
 		if (line.trim() !== '') names.add(line.trim())
 	}
-	const untracked = git(root, ['ls-files', '--others', '--exclude-standard']) ?? ''
-	for (const line of untracked.split('\n')) {
-		if (line.trim() !== '') names.add(line.trim())
-	}
+	for (const path of untracked) names.add(path)
 	return names
 }
 
@@ -75,7 +81,7 @@ function filesUnder(root: string, dir: string): SourceFile[] {
 	return files
 }
 
-function branchFor(root: string, table: string, changed: Set<string>): BranchView {
+function branchFor(root: string, table: string, changed: Set<string>, rulesUntracked: boolean): BranchView {
 	const dir = table.split('/').slice(0, -1).join('/') || '.'
 	const screenFiles = filesUnder(root, dir)
 	const changedFiles: SourceFile[] = []
@@ -88,7 +94,7 @@ function branchFor(root: string, table: string, changed: Set<string>): BranchVie
 	return {
 		screenFiles,
 		changedFiles,
-		rulesChanged: changed.has(RULES_PATH),
+		rulesChanged: changed.has(RULES_PATH) && !rulesUntracked,
 		tableChanged: changed.has(table),
 	}
 }
@@ -202,10 +208,17 @@ function main(argv: readonly string[]): Exit {
 		process.stderr.write(`${target} is not a state table in this checkout.\n`)
 		return 2
 	}
-	const changed = changedPaths(root)
+	const untracked = untrackedPaths(root)
+	const rulesUntracked = untracked.has(RULES_PATH)
+	if (rulesUntracked) {
+		process.stderr.write(
+			'product-rules.md is untracked. Track the file so check can tell a first catalog from a rules edit.\n',
+		)
+	}
+	const changed = changedPaths(root, untracked)
 	const branches = new Map<string, BranchView>()
 	const parsed = catalog.files.map((file) => {
-		branches.set(file.path, branchFor(root, file.path, changed))
+		branches.set(file.path, branchFor(root, file.path, changed, rulesUntracked))
 		return { path: file.path, text: file.text }
 	})
 	const correctionLoad = skillCorrectionChecks()
