@@ -25,6 +25,9 @@ Read the relevant files in `principles/` when exploring, building, or critiquing
 - `principles/subtract-before-adding.md` - Remove redundant chrome, wrappers, and noise before adding elements.
 - `principles/affordance-over-instruction.md` - Make the next action obvious from layout and controls, not explanatory prose.
 - `principles/reuse-before-inventing.md` - Reuse `C-`, `P-`, and `T-` rules from `product-rules.md` before inventing variants.
+- `principles/density-and-proportion.md` - Match density and visual scales to the actual data range so variance and alignment read at a glance.
+- `principles/typography-does-the-work.md` - Build hierarchy with type scale, weight, spacing, and tabular numerals before adding borders or fills.
+- `principles/real-data-and-edges.md` - Design and verify against messy, narrow-screen, and edge-case data rather than idealized placeholders.
 
 **Exceptions:** You may break a principle when the screen's primary job genuinely requires it, but you must name the principle and state the reason in your reply.
 
