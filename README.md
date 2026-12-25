@@ -151,6 +151,28 @@ node --experimental-strip-types <dstack>/skills/dstack/scripts/dstack.ts lint [p
 
 The scanner reads `.css`, `.scss`, `.html`, `.tsx`, `.jsx`, `.ts`, `.js`, `.vue`, `.svelte`, and `.swift` files. It flags a hard-coded hex value, an unapproved fallback font (`Inter`, `IBM Plex Sans`), a numeric readout that lacks `tabular-nums` or `.monospacedDigit()`, and an interactive control whose written size is under 44px. Hex on a CSS custom property or in a `tokens.css` file is a token declaration. `Inter` or `IBM Plex Sans` is approved when `product-rules.md` or `DESIGN.md` names that typeface. Exit 0 means no findings. Exit 1 means fix the findings. Exit 2 is a bad invocation or an unreadable path.
 
+## Interrogate
+
+`/dstack-interrogate` grades one `dstack capture` directory against the 7 principles. It is a sibling skill. The builder model does not score the contact sheet. The script is `skills/dstack-interrogate/scripts/interrogate.ts`. It does not need a git checkout.
+
+```text
+node --experimental-strip-types <dstack>/skills/dstack-interrogate/scripts/interrogate.ts rubric
+node --experimental-strip-types <dstack>/skills/dstack-interrogate/scripts/interrogate.ts packet --capture <dir>
+node --experimental-strip-types <dstack>/skills/dstack-interrogate/scripts/interrogate.ts score --capture <dir> --judgment <file>
+```
+
+`--capture` is the directory `dstack capture` wrote. That directory must contain `contact-sheet.png` and `metrics.json`. `packet` prints those paths, the metrics summary, the 7 principle bars, and the judgment format. The skill sends that packet and the contact sheet to a separate vision model named on the `interrogate reviewers` line in `.cursor/rules/pstack-models.mdc`. The reviewer returns a judgment with `mark: pass` or `mark: fail` and a `because:` line for every principle: `one-primary-job`, `subtract-before-adding`, `affordance-over-instruction`, `reuse-before-inventing`, `density-and-proportion`, `typography-does-the-work`, and `real-data-and-edges`.
+
+```text
+# interrogate
+
+## one-primary-job
+mark: pass
+because: <one line>
+```
+
+`score` prints one pass or fail line per principle and a final `result pass` or `result fail`. Exit 0 means every principle passed. Exit 1 means at least one principle failed. Exit 2 is a bad invocation, a missing capture file, or an unreadable judgment. A fail does not edit `product-rules.md`.
+
 ## Playbooks
 
 Each job is a skill. The table names the job. The skill file holds the procedure.
@@ -162,6 +184,7 @@ Each job is a skill. The table names the job. The skill file holds the procedure
 | `/dstack-accept` | Accept one proposal. The command contract is under Accept. See `skills/dstack-accept/SKILL.md`. |
 | `/dstack-verify` | Generate a `.dstack-verify/` harness in the product repo and drive the states `source` requires. Check lists those sets. A missing state table stops the skill. This skill ships no screen. See `skills/dstack-verify/SKILL.md`. |
 | `/dstack-eval` | Compare a skill run with a no-skill run. The directory `skills/dstack-eval` is absent. `/dstack` stops when that named skill is missing. |
+| `/dstack-interrogate` | Grade a `dstack capture` contact sheet and `metrics.json` against the 7 principles with a separate vision model. The command contract is under Interrogate. See `skills/dstack-interrogate/SKILL.md`. |
 
 Design-system load belongs to the catalog script. Corrections belong to `check`. The gate record is under Gate. Experience scoring is under Experience.
 
