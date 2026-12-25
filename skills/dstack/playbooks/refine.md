@@ -27,7 +27,7 @@ State the exact 1–3 flaws being fixed and which principle or rule each violate
 
 ## 5. Verify
 
-1. Run `playbooks/critique.md` on the capture output (desktop and 390px), explicitly confirming the named flaws are fixed with no regressions.
+1. Run `playbooks/critique.md` on the capture output (desktop and 390px), explicitly confirming the named flaws are fixed with no regressions. Critique calls `/dstack-interrogate`. The builder model never grades its own UI.
 2. Run the mandatory verification gates from the product repo:
 
 ```text
@@ -36,4 +36,4 @@ node --experimental-strip-types <skill-dir>/scripts/dstack.ts capture --url <url
 node --experimental-strip-types <skill-dir>/scripts/dstack.ts check <table>
 ```
 
-`dstack lint` and `dstack capture` are mandatory alongside `dstack.ts check`. Do not finish while lint reports findings, capture exits non-zero, `metrics.json` has `summary.ok` false, or check reports findings.
+`dstack lint` and `dstack capture` are mandatory alongside `dstack.ts check`. Re-run `/dstack-interrogate` on the capture directory. Do not finish while lint reports findings, capture exits non-zero, `metrics.json` has `summary.ok` false, interrogate exits non-zero, or check reports findings.

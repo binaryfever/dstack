@@ -2,15 +2,15 @@
 
 dstack is a Cursor skill pack and a Node CLI. It checks a product screen against the root file `product-rules.md`. The screen has a `*.states.md` state table. The check grades reuse of the components, patterns, and tokens that file names. A gap on one screen is a note. The same gap on two or more screens is a proposal. The check leaves `product-rules.md` unchanged.
 
-`/dstack` also runs a 3-layer workflow: `explore`, `refine`, and `critique`. Short design principles sit beside `product-rules.md`. `refine` and `critique` close with `dstack lint`, `dstack capture`, and `dstack.ts check` as mandatory verification gates.
+`/dstack` also runs a 3-layer workflow: `explore`, `refine`, and `critique`. Short design principles sit beside `product-rules.md`. `explore` Step 3 calls `/dstack-arena`. `critique` calls `/dstack-interrogate`. Model roles live in `.cursor/rules/pstack-models.mdc`, so the builder model never grades its own UI. `refine` and `critique` close with `dstack lint`, `dstack capture`, and `dstack.ts check` as mandatory verification gates.
 
 ## Workflow
 
 `/dstack` routes each request to one of three playbooks:
 
-1. **explore (`playbooks/explore.md`):** Use for a new screen or redesign. Before writing UI code, state the screen's single primary job, pitch 3 structurally different layout/interaction approaches with tradeoffs (not color swaps), and stop for user selection or grafting.
+1. **explore (`playbooks/explore.md`):** Use for a new screen or redesign. Before writing UI code, state the screen's single primary job, call `/dstack-arena` for 2 or 3 structurally different layout/interaction pitches (not color swaps), and stop for user selection or grafting. Isolated subagents write those pitches. The `arena runners` line in `.cursor/rules/pstack-models.mdc` names the models.
 2. **refine (`playbooks/refine.md`):** Use for a targeted fix or polish on an existing screen whose layout is already settled. Do not pitch 3 new layouts. Escalate to `explore` if the change is structural. When flaws are unspecified, run `critique` first. Close with `dstack lint`, `dstack capture`, and `dstack.ts check`.
-3. **critique (`playbooks/critique.md`):** Use to review existing UI. Run `dstack lint` and `dstack capture` for evidence, then an adversarial review against the principles, keeping only findings backed by concrete evidence. Close with `dstack lint`, `dstack capture`, and `dstack.ts check`.
+3. **critique (`playbooks/critique.md`):** Use to review existing UI. Run `dstack lint` and `dstack capture` for evidence, then call `/dstack-interrogate` so a separate vision model grades the contact sheet against the 7 principles. Keep only findings backed by concrete evidence. Close with `dstack lint`, `dstack capture`, `/dstack-interrogate`, and `dstack.ts check`. The `interrogate reviewers` line in `.cursor/rules/pstack-models.mdc` names that vision model. The builder model never grades its own UI.
 
 Ground decisions in the principles under `skills/dstack/principles/` and the repo's `product-rules.md`. After a build or fix, write `<Screen>.states.md` next to the screen's entry file, implement by reusing the components, patterns, and tokens named in `product-rules.md`, then run the checker. Repeated gaps across two screens become proposed edits to `product-rules.md` (never applied automatically).
 
@@ -153,7 +153,7 @@ The scanner reads `.css`, `.scss`, `.html`, `.tsx`, `.jsx`, `.ts`, `.js`, `.vue`
 
 ## Interrogate
 
-`/dstack-interrogate` grades one `dstack capture` directory against the 7 principles. It is a sibling skill. The builder model does not score the contact sheet. The script is `skills/dstack-interrogate/scripts/interrogate.ts`. It does not need a git checkout.
+`/dstack-interrogate` grades one `dstack capture` directory against the 7 principles. It is a sibling skill. `playbooks/critique.md` calls it after capture. The builder model does not score the contact sheet. The script is `skills/dstack-interrogate/scripts/interrogate.ts`. It does not need a git checkout.
 
 ```text
 node --experimental-strip-types <dstack>/skills/dstack-interrogate/scripts/interrogate.ts rubric
@@ -175,7 +175,7 @@ because: <one line>
 
 ## Arena
 
-`/dstack-arena` collects 2 or 3 competing structural layout pitches before the explore Step 4 hard stop. It is a sibling skill. Isolated subagents write the pitches. The builder does not write those pitches. The script is `skills/dstack-arena/scripts/arena.ts`. It does not need a git checkout.
+`/dstack-arena` collects 2 or 3 competing structural layout pitches before the explore Step 4 hard stop. It is a sibling skill. `playbooks/explore.md` Step 3 calls it. Isolated subagents write the pitches. The builder does not write those pitches. The script is `skills/dstack-arena/scripts/arena.ts`. It does not need a git checkout.
 
 ```text
 node --experimental-strip-types <dstack>/skills/dstack-arena/scripts/arena.ts prepare --brief <file> --rules product-rules.md --out <dir> --count 2|3

@@ -417,6 +417,31 @@ test('critique and refine require lint, capture, and check as verification gates
 	}
 })
 
+test('explore step 3 calls dstack-arena and critique calls dstack-interrogate', () => {
+	const explore = readFileSync(join(root, 'skills/dstack/playbooks/explore.md'), 'utf8')
+	const critique = readFileSync(join(root, 'skills/dstack/playbooks/critique.md'), 'utf8')
+	const skill = readFileSync(join(root, 'skills/dstack/SKILL.md'), 'utf8')
+	const readme = readFileSync(join(root, 'README.md'), 'utf8')
+	const step3 = explore.split('## 3.')[1]?.split('## 4.')[0] ?? ''
+	assert.match(step3, /dstack-arena/)
+	assert.match(step3, /arena runners/)
+	assert.match(step3, /pstack-models\.mdc/)
+	assert.match(step3, /Do not write those pitches yourself/)
+	assert.doesNotMatch(step3, /End with a 1-sentence recommendation/)
+	assert.match(critique, /dstack-interrogate/)
+	assert.match(critique, /interrogate reviewers/)
+	assert.match(critique, /pstack-models\.mdc/)
+	assert.match(critique, /never grades its own UI/)
+	assert.match(critique, /Do not score `contact-sheet\.png` yourself/)
+	assert.match(skill, /dstack-arena/)
+	assert.match(skill, /dstack-interrogate/)
+	assert.match(skill, /pstack-models\.mdc/)
+	assert.match(readme, /dstack-arena/)
+	assert.match(readme, /dstack-interrogate/)
+	assert.match(readme, /pstack-models\.mdc/)
+	assert.match(readme, /never grades its own UI/)
+})
+
 test('the readme lists each playbook and dstack points at the siblings', () => {
 	const readme = readFileSync(join(root, 'README.md'), 'utf8')
 	const skill = readFileSync(join(root, 'skills/dstack/SKILL.md'), 'utf8')
