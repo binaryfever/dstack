@@ -130,7 +130,7 @@ Exit 0 covers show, write, and unchanged. Exit 2 is a refusal or a bad invocatio
 
 ## Capture
 
-`capture` screenshots a running screen. It does not need a git checkout. Pass the page URL, the screen's `*.states.md` table, and an output directory.
+`capture` screenshots a running screen and writes DOM metrics beside those shots. It does not need a git checkout. Pass the page URL, the screen's `*.states.md` table, and an output directory.
 
 ```text
 node --experimental-strip-types <dstack>/skills/dstack/scripts/dstack.ts capture --url <url> --states path/to/Screen.states.md --out <dir>
@@ -138,7 +138,7 @@ node --experimental-strip-types <dstack>/skills/dstack/scripts/dstack.ts capture
 
 The command reads the table, then opens each required state at desktop `1280x800` and mobile `390x844`. A `remote` row captures `empty`, `loading`, `failed`, and `populated`. A `local` row captures `empty` and `populated`. A `static` row captures `populated`. Capture sets the `state` query parameter on `--url` to the state name. The page uses that parameter to hold empty, loading, failed, or populated.
 
-Each shot is `<state>-desktop.png` or `<state>-mobile.png` in `--out`. Capture also writes `contact-sheet.png` with every shot. Exit 0 writes those files. Exit 1 is a server or render failure. Exit 2 is a bad invocation or an unreadable state table. The browser closes on success, failure, and interrupt.
+Each shot is `<state>-desktop.png` or `<state>-mobile.png` in `--out`. Capture also writes `contact-sheet.png` with every shot and `metrics.json` with one DOM report per shot. Each report records 390px horizontal overflow on the mobile viewport, visible interactive tap targets against a `44x44` minimum, and computed `font-family` values for text elements. `summary.ok` is false when a mobile shot overflows or any tap target is under 44px. Metric misses stay in the JSON. Exit 0 writes those files. Exit 1 is a server or render failure. Exit 2 is a bad invocation or an unreadable state table. The browser closes on success, failure, and interrupt.
 
 ## Playbooks
 
