@@ -1,6 +1,34 @@
 # dstack
 
-dstack checks a product screen against `product-rules.md`. The screen gets a state table. The check reuses the components, patterns, and tokens that file already names. The second screen that hits the same gap gets a proposed edit. The check does not apply it.
+dstack is a design workflow skill and state-compliance checker that keeps coding agents from shipping generic first-draft UI. It pairs a diverge-first workflow, short editable design principles, and adversarial critique with a deterministic TypeScript verification gate against `product-rules.md`.
+
+## Workflow
+
+`Diverge -> Principles -> Build -> Critique -> dstack.ts check`
+
+1. **Diverge (`playbooks/explore.md`):** Before writing UI code, state the screen's single primary job, pitch 3 structurally different layout/interaction approaches with tradeoffs (not color swaps), and stop for user selection or grafting.
+2. **Principles (`principles/`):** Ground decisions in short **Rule / Forbidden / Required** principles alongside the repo's `product-rules.md`.
+3. **Build:** Write `<Screen>.states.md` next to the screen's entry file, then implement the chosen approach by reusing the components, patterns, and tokens named in `product-rules.md`.
+4. **Critique (`playbooks/critique.md`):** Run an adversarial review on rendered output or screenshots against the principles, keeping only findings backed by concrete evidence.
+5. **Verify (`scripts/dstack.ts check`):** Run the TypeScript checker as the final gate. Repeated gaps across two screens become proposed edits to `product-rules.md` (never applied automatically).
+
+## Skill structure
+
+```text
+skills/dstack/
+  SKILL.md                          # Thin router + inline principles index
+  playbooks/
+    explore.md                      # Diverge-before-converge flow for new screens/redesigns
+    critique.md                     # Adversarial, evidence-only review playbook
+  principles/
+    one-primary-job.md              # Starter principle (Rule / Forbidden / Required)
+    subtract-before-adding.md
+    affordance-over-instruction.md
+    reuse-before-inventing.md
+  scripts/                          # Deterministic checker (dstack.ts, model.ts, tests, fixtures)
+```
+
+Edit the files under `skills/dstack/principles/` to match your own design taste, and keep the 1-line index in `skills/dstack/SKILL.md` in sync.
 
 ## Install
 

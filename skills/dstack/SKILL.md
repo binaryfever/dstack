@@ -1,32 +1,44 @@
 ---
 name: dstack
-description: "Build product UI against the repo's product-rules.md. Writes a state table per screen, reuses the components, patterns, and tokens the rules name, and turns a gap seen in two screens into a proposed edit to product-rules.md. Use for /dstack."
+description: "Design and verify product UI with a diverge-first workflow, short design principles, adversarial critique, and product-rules.md state/reuse checks. Use for /dstack."
 disable-model-invocation: true
 ---
 
 # dstack
 
-Read `product-rules.md` at the repo root. Cite rules by id. If that file is missing, stop and tell the user.
+Read `product-rules.md` at the repo root. If it is missing, stop and tell the user. Do not edit `product-rules.md` in a screen change.
 
-Before any UI code, write `<Screen>.states.md` next to the screen's entry file, or edit the table that is already there.
+## Route the task
+
+Classify the request and open the matching playbook before taking action:
+
+- **New screen or redesign** -> read `playbooks/explore.md` (do not write UI code before completing its stop point).
+- **Critique or review existing UI** -> read `playbooks/critique.md`.
+
+If the task mixes both, start with `playbooks/explore.md` and run `playbooks/critique.md` after building.
+
+## Principles index
+
+Read the relevant files in `principles/` when exploring, building, or critiquing:
+
+- `principles/one-primary-job.md` - Give each screen one dominant job; keep secondary actions subordinate.
+- `principles/subtract-before-adding.md` - Remove redundant chrome, wrappers, and noise before adding elements.
+- `principles/affordance-over-instruction.md` - Make the next action obvious from layout and controls, not explanatory prose.
+- `principles/reuse-before-inventing.md` - Reuse `C-`, `P-`, and `T-` rules from `product-rules.md` before inventing variants.
+
+**Exceptions:** You may break a principle when the screen's primary job genuinely requires it, but you must name the principle and state the reason in your reply.
+
+## Verification gate
+
+Every UI build or fix ends by updating `<Screen>.states.md` and running the deterministic checker (never skipped):
+
+```text
+node --experimental-strip-types <directory of this file>/scripts/dstack.ts check <table>
+```
+
+Exit 0 means no findings. Exit 1 means fix every finding. Exit 2 means the checker could not run.
 
 | surface | kind | source | machine | empty | loading | failed | populated |
 |---|---|---|---|---|---|---|---|
 | notifications | list | remote | C-async-list | C-empty-state | C-row-skeleton | P-retry-inline | unlisted(NotificationRow) + C-avatar + P-relative-time |
 | unread-count | badge | remote | C-badge | C-badge | P-badge-quiet | P-badge-quiet | C-badge |
-
-## Corrections
-
-- C-empty-state: Empty copy names what will appear here, never "No data".
-
-A rule in the `machine` column is a state machine. Fill its slots. Do not wrap it or fork it.
-
-`source` is `remote`, `local`, or `static`. That column decides which state cells are required. Leave a cell blank only when that source does not use the state.
-
-From the product repo, run `node --experimental-strip-types <directory of this file>/scripts/dstack.ts check <table>`.
-
-Fix every error. The error names the rule and its line in `product-rules.md`.
-
-When a reviewer corrects how a rule was used, fix the screen and add `- <rule id>: <what changed>` under `## Corrections`.
-
-Reply with the table, the check result, the notes, and each proposal under `## Rule proposals (not applied)`. Do not edit `product-rules.md` in this change.
